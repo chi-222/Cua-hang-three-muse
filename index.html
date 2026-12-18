@@ -1,0 +1,2555 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THREE MUSE — Official Fashion Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Quicksand:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --white: #ffffff;
+      --cream: #fbf8ed;
+      --navy: #102e68;
+      --gold: #f5bd18;
+      --gray-50: #fafafa;
+      --gray-100: #f4f4f5;
+      --border: #e5e7eb;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #102e68;
+      --danger: #dc2626;
+      --success: #15803d;
+      --badge-bg: #fef9c3;
+      --badge-border: #fde047;
+      --star: #eab308;
+      --shadow: 0 10px 26px rgba(16, 46, 104, 0.08);
+      --font-display: "Quicksand", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: "Nunito", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-body);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      letter-spacing: 0.15px;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .logo-navy {
+      stroke: #102e68;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .logo-gold {
+      stroke: #f5bd18;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    @keyframes brandReveal {
+      0% {
+        opacity: 0;
+        letter-spacing: 12px;
+        transform: translateY(8px);
+      }
+      100% {
+        opacity: 1;
+        letter-spacing: 4px;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes channelReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .brand-intro {
+      position: relative;
+      overflow: hidden;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+      text-align: center;
+    }
+
+    /* Khung để bạn tự chèn ảnh nền mờ cho dải logo chào đầu */
+    .brand-bg-slot {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.25;
+      filter: blur(2px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .brand-reveal {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--navy);
+      animation: brandReveal 1.3s ease-out forwards;
+    }
+
+    .shop-channel {
+      animation: channelReveal 0.8s ease-out 0.9s both;
+    }
+
+    .topbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+      padding: 8px 0;
+    }
+
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .topbar-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .topbar-links a,
+    .topbar-link-btn {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      background: none;
+      border: none;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .topbar-links a:hover,
+    .topbar-link-btn:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--navy);
+      flex-shrink: 0;
+    }
+
+    .logo-frame {
+      position: relative;
+      width: 56px;
+      height: 66px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1.5px solid #102e68;
+      background: #fbf8ed;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Khung để bạn tự chèn ảnh nền mờ sau logo */
+    .logo-bg-slot {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.28;
+      filter: blur(1.5px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .logo-frame svg {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .logo-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      line-height: 1.1;
+      color: var(--navy);
+    }
+
+    .logo-sub {
+      font-size: 10.5px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .search-wrapper {
+      position: relative;
+      flex: 1;
+      max-width: 580px;
+    }
+
+    .search-box {
+      background: var(--white);
+      border: 1.5px solid #d4d4d8;
+      border-radius: 999px;
+      padding: 3px 4px 3px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.15s;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--navy);
+    }
+
+    .search-box input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 13.5px;
+      color: var(--text);
+      background: var(--white);
+      padding: 7px 0;
+    }
+
+    .clear-search {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 16px;
+      cursor: pointer;
+      display: none;
+      padding: 0 4px;
+    }
+
+    .clear-search.visible {
+      display: inline-block;
+    }
+
+    .search-btn {
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 999px;
+      padding: 8px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .search-btn:hover {
+      opacity: 0.92;
+    }
+
+    .search-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      max-height: 320px;
+      overflow-y: auto;
+      display: none;
+      z-index: 150;
+    }
+
+    .search-dropdown.open {
+      display: block;
+    }
+
+    .suggest-item {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--gray-100);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      font-size: 13.5px;
+    }
+
+    .suggest-item:last-child {
+      border-bottom: none;
+    }
+
+    .suggest-item:hover {
+      background: var(--gray-50);
+    }
+
+    .suggest-price {
+      font-weight: 700;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .wishlist-btn {
+      background: var(--white);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .wishlist-btn:hover,
+    .wishlist-btn.active {
+      border-color: var(--navy);
+      color: var(--navy);
+      background: var(--cream);
+    }
+
+    .cart-btn {
+      background: var(--white);
+      border: 1.5px solid var(--navy);
+      color: var(--navy);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .cart-btn:hover {
+      background: var(--gray-50);
+    }
+
+    .cart-badge {
+      background: var(--navy);
+      color: var(--white);
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+    }
+
+    .category-bar {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cat-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cat-btn {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .cat-btn:hover {
+      border-color: var(--navy);
+    }
+
+    .cat-btn.active {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+      font-weight: 700;
+    }
+
+    .toolbar {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .result-info {
+      color: var(--muted);
+    }
+
+    .toolbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar select {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .sort-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .sort-pill {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .sort-pill:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    .sort-pill.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    .product-grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .product-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .img-slot {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background: var(--cream);
+      border-bottom: 1px dashed #d4d4d8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .img-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .img-placeholder {
+      text-align: center;
+      padding: 14px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .img-placeholder span {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 10px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      border-radius: 999px;
+      font-size: 11px;
+      color: var(--text);
+    }
+
+    .sale-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--badge-bg);
+      border: 1px solid var(--badge-border);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .fav-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--muted);
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fav-btn.active {
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .product-body {
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .product-cat {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+    }
+
+    .product-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 3px;
+      cursor: pointer;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .product-title:hover {
+      color: var(--navy);
+    }
+
+    .size-inline {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .card-review-snippet {
+      font-size: 11.5px;
+      color: var(--muted);
+      background: var(--gray-50);
+      border-left: 2.5px solid var(--gold);
+      padding: 5px 8px;
+      border-radius: 0 6px 6px 0;
+      margin-top: 6px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .price-now {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .price-old {
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .star {
+      color: var(--star);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-outline {
+      background: var(--white);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    .btn-solid {
+      flex: 1;
+      background: var(--navy);
+      border: 1px solid var(--navy);
+      color: var(--white);
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-solid:hover {
+      opacity: 0.92;
+    }
+
+    .drawer-backdrop,
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      z-index: 260;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .drawer {
+      width: 100%;
+      max-width: 410px;
+      background: var(--white);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--border);
+    }
+
+    .drawer-header,
+    .modal-header {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 15px;
+    }
+
+    .close-btn {
+      background: var(--white);
+      border: 1px solid var(--border);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cart-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .cart-thumb {
+      width: 56px;
+      height: 70px;
+      border-radius: 6px;
+      border: 1px dashed #d4d4d8;
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: var(--muted);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .cart-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .qty-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .qty-ctrl button {
+      width: 26px;
+      height: 26px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .drawer-footer {
+      padding: 16px;
+      border-top: 1px solid var(--border);
+      background: var(--white);
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 16px;
+      margin: 10px 0 12px;
+      color: var(--navy);
+    }
+
+    .checkout-btn {
+      width: 100%;
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      padding: 11px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13.5px;
+    }
+
+    .checkout-btn:hover {
+      opacity: 0.92;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--white);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .modal-body {
+      padding: 18px;
+    }
+
+    .detail-layout {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 16px;
+    }
+
+    .detail-img {
+      aspect-ratio: 3 / 4;
+      border-radius: 8px;
+      border: 1px dashed #d4d4d8;
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .detail-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .size-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .size-chip {
+      padding: 5px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--white);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .size-chip.active {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+
+    .detail-reviews {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .detail-reviews-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 14px;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      background: var(--white);
+    }
+
+    .review-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      margin-bottom: 4px;
+    }
+
+    .review-author {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .review-date {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .review-comment {
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .review-form {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 8px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+    }
+
+    .review-form-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .review-form-row {
+      display: grid;
+      grid-template-columns: 1fr 140px;
+      gap: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      border: 1px solid #d4d4d8;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+      background: var(--white);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--navy);
+    }
+
+    .order-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .order-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .order-status {
+      color: var(--success);
+      font-size: 12px;
+    }
+
+    footer {
+      margin-top: 48px;
+      border-top: 1px solid var(--border);
+      background: var(--white);
+      padding: 32px 0 20px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-grid h4 {
+      font-family: var(--font-display);
+      color: var(--navy);
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .footer-grid ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .footer-bottom {
+      padding-top: 16px;
+      text-align: center;
+      font-size: 12.5px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--navy);
+      color: var(--white);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s;
+      z-index: 300;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner {
+        flex-wrap: wrap;
+      }
+      .search-wrapper {
+        order: 3;
+        flex-basis: 100%;
+        max-width: 100%;
+      }
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+      .detail-layout,
+      .review-form-row {
+        grid-template-columns: 1fr;
+      }
+      .wishlist-btn span.label-text {
+        display: none;
+      }
+    }
+    /* Khung trống cỡ lớn trên cùng để bạn tự chèn ảnh banner */
+.brand-intro {
+  width: 100%;
+  height: 450px; /* Phóng to chiều cao khung (bạn có thể chỉnh 500px hoặc 550px tùy ý) */
+  background-color: #fbf8ed; /* Giữ nguyên màu nền gốc */
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Khi bạn dán thẻ <img> vào khung trên, ảnh sẽ tự phủ kín và đẹp */
+.brand-intro img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Mở rộng thanh tìm kiếm cho cân đối khi đã bỏ logo bên trái */
+.search-wrapper {
+  position: relative;
+  flex: 1;
+  max-width: 750px;
+}
+.brand-intro {
+  width: 100%;
+  height: 400px; /* Chiều cao khung banner */
+  padding: 0; /* Xóa sạch khoảng trống dư ở mép trên và dưới */
+  margin: 0;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.brand-intro img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Kéo ảnh phủ kín hoàn toàn khung mà không bị méo */
+  object-position: center;
+  display: block;
+}
+.cart-btn {
+  background-color: #102e68; /* Nền xanh navy đậm */
+  border: 1.5px solid #102e68;
+  color: #ffffff; /* Chữ màu trắng */
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  transition: opacity 0.2s;
+}
+
+.cart-btn:hover {
+  background-color: #102e68;
+  opacity: 0.92;
+}
+
+.cart-badge {
+  background-color: #f5bd18; /* Ô số lượng màu vàng nổi bật */
+  color: #102e68; /* Số màu xanh đậm */
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.topbar {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0; /* Tăng độ thoáng trên dưới */
+}
+
+.topbar-links {
+  display: flex;
+  gap: 28px; /* Giãn khoảng cách giữa các mục cho thanh thoát */
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.topbar-links a,
+.topbar-link-btn {
+  font-family: var(--font-display); /* Dùng font Quicksand bo tròn mềm mại */
+  color: #102e68; /* Màu xanh navy đồng bộ với thương hiệu */
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 0;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+/* Hiệu ứng gạch chân vàng mảnh mượt mà khi di chuột vào */
+.topbar-links a::after,
+.topbar-link-btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background-color: #f5bd18;
+  transition: width 0.25s ease;
+}
+
+.topbar-links a:hover,
+.topbar-link-btn:hover {
+  color: #102e68;
+  text-decoration: none;
+}
+
+.topbar-links a:hover::after,
+.topbar-link-btn:hover::after {
+  width: 100%;
+}
+.topbar-inner {
+  display: flex;
+  justify-content: center; /* Đưa toàn bộ cụm menu vào chính giữa */
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.topbar-links {
+  display: flex;
+  justify-content: center; /* Căn giữa các mục khi xuống dòng trên màn hình nhỏ */
+  gap: 28px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+  </style>
+</head>
+<body>
+<!-- KHUNG BANNER RỘNG NGANG HƠN & NGẮN LẠI, GIỮ TRỌN VẸN NỘI DUNG ẢNH -->
+<div id="adBannerModal" style="position: fixed; inset: 0; width: 100vw; height: 100vh; background: rgba(16, 46, 104, 0.55); backdrop-filter: blur(4px); z-index: 9999999; display: flex; justify-content: center; align-items: center; margin: 0; padding: 16px; box-sizing: border-box;">
+  <div style="position: relative; width: 400px; max-width: 92%; margin: auto; background: #fcfaf5; border-radius: 16px; overflow: hidden; box-shadow: 0 15px 35px rgba(16, 46, 104, 0.3); border: 2px solid #d4af37;">
+    
+    <!-- Nút dấu X -->
+    <button type="button" onclick="document.getElementById('adBannerModal').style.setProperty('display', 'none', 'important');" title="Đóng quảng cáo" style="position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 50%; border: 1px solid #d4af37; background: rgba(255, 255, 255, 0.95); color: #102e68; font-size: 13px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 10; box-shadow: 0 2px 6px rgba(0,0,0,0.15);">
+      ✕
+  
+
+    </button>
+
+    <!-- 👉 CHỖ ĐỂ BẠN TỰ CHÈN HÌNH ẢNH QUẢNG CÁO VÀO ĐÂY 👈 -->
+    <img src="https://files.catbox.moe/4pkpit.jpg" style="width: 100%; height: auto; min-height: 290px; display: block; object-fit: cover; background: linear-gradient(135deg, #fcfaf5 0%, #eef2f9 100%);">
+
+  </div>
+</div>
+
+<!-- 2. MÀN HÌNH GIỚI THIỆU PHỐI MÀU TRẮNG NGÀ - XANH NAVY - VÀNG GOLD HỢP LOGO -->
+<div id="welcomeIntroOverlay" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: radial-gradient(circle at top, #ffffff 0%, #fcfaf5 55%, #eef3fa 100%); z-index: 999990; display: flex; flex-direction: column; justify-content: space-between; color: #102e68; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; overflow-y: auto; box-sizing: border-box;">
+  
+  <!-- Thanh Logo trên cùng với đường kẻ chỉ vàng sang trọng -->
+  <div style="width: 100%; max-width: 1140px; margin: 0 auto; padding: 18px 24px; display: flex; justify-content: center; align-items: center; border-bottom: 1px solid rgba(212, 175, 55, 0.35); box-sizing: border-box; position: relative;">
+    <!-- 👉 ĐIỀN ĐƯỜNG DẪN LOGO CỦA BẠN VÀO src="..." BÊN DƯỚI 👈 -->
+    <img src="https://files.catbox.moe/m52xg5.jpg" style="height: 76px; width: auto; max-width: 260px; object-fit: contain; display: block;">
+  </div>
+
+  <!-- Nội dung Giới Thiệu trung tâm -->
+  <div style="max-width: 760px; margin: auto; padding: 32px 20px; text-align: center; position: relative;">
+    
+    <!-- Nhãn chào mừng viền vàng gold & chữ xanh navy -->
+    <span style="display: inline-flex; align-items: center; gap: 6px; background: #f4f7fc; color: #102e68; padding: 7px 20px; border-radius: 30px; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; margin-bottom: 18px; border: 1px solid #d4af37; box-shadow: 0 2px 10px rgba(212, 175, 55, 0.12);">
+      ✦ CHÀO MỪNG ĐẾN VỚI THREE MUSE ✦
+    </span>
+    
+    <!-- Tiêu đề chính màu Xanh Navy đồng bộ logo -->
+    <h1 style="font-size: 38px; line-height: 1.28; margin: 0 0 14px; font-weight: 800; color: #102e68; letter-spacing: -0.3px;">
+      Nét Thanh Lịch & Tinh Tế<br>
+      <span style="color: #9e7b2f; font-weight: 700;">Dành Riêng Cho Phái Đẹp</span>
+    </h1>
+
+    <!-- Đường trang trí mảnh ở giữa -->
+    <div style="width: 60px; height: 2px; background: linear-gradient(90deg, transparent, #d4af37, transparent); margin: 0 auto 20px;"></div>
+    
+    <p style="font-size: 15.5px; line-height: 1.75; color: #3b4b6b; margin: 0 0 32px;">
+     <!-- Phần nội dung Giới Thiệu 3 Nàng Thơ đã được xếp gọn đẹp mắt -->
+<div style="margin: 0 0 32px; text-align: center;">
+  <p style="font-size: 15px; line-height: 1.7; color: #3b4b6b; max-width: 680px; margin: 0 auto 20px;">
+    <strong>Three Muse</strong> ra đời từ niềm tin rằng mỗi người phụ nữ đều mang nhiều phiên bản đẹp đẽ, lấy cảm hứng từ ba <strong>"nàng thơ"</strong> đồng hành cùng phái đẹp qua từng khoảnh khắc sống:
+  </p>
+
+  <!-- Chia 3 thẻ Nàng thơ gọn gàng, cân đối -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; text-align: left;">
+    <div style="background: #ffffff; padding: 16px; border-radius: 14px; border: 1px solid #dce4f2; border-top: 3px solid #102e68; box-shadow: 0 6px 16px rgba(16, 46, 104, 0.05);">
+      <strong style="color: #102e68; display: block; margin-bottom: 6px; font-size: 14.5px;">🕊️ Nàng thơ 1: Sự tự do</strong>
+      <span style="font-size: 13px; color: #475569; line-height: 1.55; display: block;">Thiết kế bay bổng, chất liệu nhẹ mát cho những ngày cần thở chậm và tận hưởng.</span>
+    </div>
+
+    <div style="background: #ffffff; padding: 16px; border-radius: 14px; border: 1px solid #ece3ce; border-top: 3px solid #d4af37; box-shadow: 0 6px 16px rgba(212, 175, 55, 0.07);">
+      <strong style="color: #8c6a1f; display: block; margin-bottom: 6px; font-size: 14.5px;">✨ Nàng thơ 2: Bản lĩnh</strong>
+      <span style="font-size: 13px; color: #475569; line-height: 1.55; display: block;">Phom dáng gọn gàng, sắc sảo nhưng vẫn mềm mại cho công việc và những cuộc hẹn.</span>
+    </div>
+
+    <div style="background: #ffffff; padding: 16px; border-radius: 14px; border: 1px solid #dce4f2; border-top: 3px solid #102e68; box-shadow: 0 6px 16px rgba(16, 46, 104, 0.05);">
+      <strong style="color: #102e68; display: block; margin-bottom: 6px; font-size: 14.5px;">🌿 Nàng thơ 3: Sự an yên</strong>
+      <span style="font-size: 13px; color: #475569; line-height: 1.55; display: block;">Gam màu trung tính, phom rộng rãi, êm ái cho buổi chiều cuối tuần thật thoải mái.</span>
+    </div>
+  </div>
+
+  <!-- Câu chốt ngắn gọn, tinh tế -->
+  <p style="font-size: 14.5px; line-height: 1.65; color: #102e68; font-style: italic; background: rgba(255, 255, 255, 0.75); padding: 12px 18px; border-radius: 12px; border: 1px dashed #d4af37; max-width: 680px; margin: 0 auto;">
+    "Tại cửa tiệm của Three Muse, mỗi món đồ không chỉ để mặc cho đẹp, mà để nhắc bạn rằng dù hôm nay bạn là ai, bạn cũng xứng đáng được yêu thương và tỏa sáng theo cách riêng của mình."
+  </p>
+</div>
+  
+    </div>
+
+    <!-- Nút Vào Trang Chủ Mua Sắm màu Xanh Navy viền ánh Vàng -->
+    <button type="button" onclick="document.getElementById('welcomeIntroOverlay').style.display='none';" style="background: linear-gradient(135deg, #102e68 0%, #1d4ed8 100%); color: #ffffff; border: 1.5px solid #d4af37; padding: 15px 44px; border-radius: 30px; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: 0 10px 25px rgba(16, 46, 104, 0.28); letter-spacing: 0.5px;">
+      Vào Trang Chủ Mua Sắm →
+    </button>
+  </div>
+
+<script>
+  // Tự động bắt mọi cú click vào chữ "Giới Thiệu" hoặc link #gioi-thieu trên trang chủ
+  document.addEventListener("click", function (e) {
+    const link = e.target.closest('a[href="#gioi-thieu"], [onclick*="gioi-thieu"], button, a');
+    if (link) {
+      const text = link.textContent.trim().toLowerCase();
+      const href = link.getAttribute("href") || "";
+      const onclickAttr = link.getAttribute("onclick") || "";
+
+      if (text === "giới thiệu" || href === "#gioi-thieu" || onclickAttr.includes("gioi-thieu")) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        // 1. Mở sẵn màn hình Giới Thiệu ở lớp dưới (z-index: 999990)
+        const intro = document.getElementById("welcomeIntroOverlay");
+        if (intro) {
+          intro.style.setProperty("display", "flex", "important");
+        }
+
+        // 2. Bật khung Banner quảng cáo đè lên trên cùng (z-index: 9999999)
+        const banner = document.getElementById("adBannerModal");
+        if (banner) {
+          banner.style.setProperty("display", "flex", "important");
+        }
+      }
+    }
+  }, true);
+</script>
+
+  <!-- 1. KHUNG BANNER TRỐNG CỠ LỚN (Trên cùng) -->
+    <div class="brand-intro">
+       <img src="https://housedesign.vn/wp-content/uploads/2020/01/mau-thiet-ke-noi-that-shop-quan-ao.jpg" alt="Banner"> 
+    </div>
+
+    <!-- 2. HÀNG TRÊN: THANH ĐIỀU HƯỚNG (Nằm ngay dưới banner) -->
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <div class="topbar-links" style="display: flex; align-items: center; gap: 22px;">
+          <button class="topbar-link-btn" onclick="openPolicyModal('intro')">Giới Thiệu</button>
+          <a href="#catalogSection">Bộ Sưu Tập Mới</a>
+          <button class="topbar-link-btn" onclick="openOrdersModal()">Đơn Hàng Của Tôi (<span id="orderCount">4</span>)</button>
+          <button class="topbar-link-btn" onclick="openPolicyModal('return')">Chính Sách Đổi Trả</button>
+          <button class="topbar-link-btn" onclick="openPolicyModal('privacy')">Chính Sách Bảo Mật</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. HÀNG DƯỚI: LOGO TO BÊN TRÁI + THANH TÌM KIẾM + YÊU THÍCH & GIỎ HÀNG -->
+    <header>
+      <div class="container header-inner" style="display: flex; align-items: center; justify-content: space-between; gap: 24px;">
+        
+        <!-- Khung Logo to rõ nằm bên trái thanh tìm kiếm (Không viền nét đứt) -->
+        <div class="logo-frame" style="width: 90px; height: 90px; border: none; background: transparent; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; cursor: pointer;" onclick="resetFilters()">
+          <!-- Thay link-logo-cua-ban.png bằng tên file ảnh logo của bạn -->
+          <img src="https://files.catbox.moe/m52xg5.jpg" alt="Logo" style="width: 100%; height: 100%; object-fit: contain; display: block;">
+        </div>
+
+        <!-- Thanh tìm kiếm thông minh nằm giữa -->
+        <div class="search-wrapper" id="searchWrapper" style="flex: 1; max-width: 620px;">
+          <div class="search-box">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Tìm kiếm sản phẩm (VD: áo kiểu, sơ mi, quần ống rộng, váy...)"
+              autocomplete="off"
+              oninput="handleSearchInput()"
+              onfocus="handleSearchInput()"
+            />
+            <button class="clear-search" id="clearSearchBtn" onclick="clearSearch()" title="Xóa từ khóa">&times;</button>
+            <button class="search-btn" onclick="applySearch()">Tìm kiếm</button>
+          </div>
+          <div class="search-dropdown" id="searchDropdown"></div>
+        </div>
+
+        <!-- Nút Yêu thích & Giỏ hàng nằm bên phải -->
+        <div class="header-actions" style="display: flex; align-items: center; gap: 12px; flex-shrink: 0;">
+          <button class="wishlist-btn" id="wishlistFilterBtn" onclick="toggleWishlistFilter()">
+            <span>♥</span>
+            <span class="label-text">Yêu thích (<span id="favCount">0</span>)</span>
+          </button>
+          <button class="cart-btn" id="openCartBtn" onclick="toggleCart(true)">
+            Giỏ hàng <span class="cart-badge" id="cartCount">0</span>
+          </button>
+        </div>
+
+      </div>
+    </header>
+   
+    <main class="container" id="san-pham">
+      <div class="category-bar">
+        <div class="cat-tabs" id="categoryList"></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="result-info" id="resultCount">Hiển thị 20 sản phẩm</div>
+        <div class="toolbar-controls">
+          <select id="priceFilter" onchange="renderProducts()">
+            <option value="all">Tất cả mức giá</option>
+            <option value="under-160">Dưới 160.000₫</option>
+            <option value="160-230">160.000₫ – 230.000₫</option>
+            <option value="above-230">Trên 230.000₫</option>
+          </select>
+
+          <div class="sort-pills" id="sortPills" role="group" aria-label="Sắp xếp sản phẩm">
+            <button type="button" class="sort-pill active" data-sort="default" onclick="setSort('default')">Nổi bật</button>
+            <button type="button" class="sort-pill" data-sort="sold" onclick="setSort('sold')">Bán chạy nhất</button>
+            <button type="button" class="sort-pill" data-sort="price-asc" onclick="setSort('price-asc')">Giá thấp nhất</button>
+            <button type="button" class="sort-pill" data-sort="price-desc" onclick="setSort('price-desc')">Giá cao nhất</button>
+          </div>
+        </div>
+     </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </main>
+
+    <footer id="chinh-sach">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <h4>THREE MUSE</h4>
+            <p>Nơi cái đẹp bắt đầu từ sự thấu hiểu. </p>
+          </div>
+          <div>
+            <h4>Hỗ trợ khách hàng</h4>
+            <ul>
+            <li>Chat trự tuyến với nhân viên<li/>
+              <li>Hướng dẫn chọn size</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Liên hệ</h4>
+            <ul>
+              <li>Hotline:0346351254</li>
+              <li>Email: cskh@threemuse.vn</li>
+              <li>TP. Hồ Chí Minh, Việt Nam</li>
+              <li>Shopee: THREE MUSE</li>
+              <li>TikTok Shop: Three Muse</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom"></div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Drawer giỏ hàng -->
+  <div class="drawer-backdrop" id="cartDrawer" onclick="closeCartBackdrop(event)">
+    <div class="drawer">
+      <div class="drawer-header">
+        <span>Giỏ hàng THREE MUSE</span>
+        <button class="close-btn" onclick="toggleCart(false)" title="Thoát">&times;</button>
+      </div>
+      <div class="drawer-body" id="cartItems"></div>
+      <div class="drawer-footer">
+        <div class="summary-line">
+          <span>Tạm tính:</span>
+          <span id="cartSubtotal">0₫</span>
+        </div>
+        <div class="summary-line">
+          <span>Phí vận chuyển:</span>
+          <span id="cartShipping">0₫</span>
+        </div>
+        <div class="total-row">
+          <span>Tổng thanh toán:</span>
+          <span id="cartTotal">0₫</span>
+        </div>
+        <button class="checkout-btn" onclick="openCheckoutModal()">Đặt hàng ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal chi tiết sản phẩm + đánh giá khách hàng -->
+  <div class="modal-backdrop" id="detailModal" onclick="closeModalBackdrop(event, 'detailModal')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span id="detailTitle">Chi tiết sản phẩm</span>
+        <button class="close-btn" onclick="closeModal('detailModal')" title="Đóng">&times;</button>
+      </div>
+      <div class="modal-body" id="detailBody"></div>
+    </div>
+  </div>
+
+  <!-- Modal thanh toán -->
+  <div class="modal-backdrop" id="checkoutModal" onclick="closeModalBackdrop(event, 'checkoutModal')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span>Thông tin đặt hàng — THREE MUSE</span>
+        <button class="close-btn" onclick="closeModal('checkoutModal')" title="Đóng">&times;</button>
+      </div>
+      <form class="modal-body" onsubmit="submitOrder(event)">
+        <div class="form-group">
+          <label for="cusName">Họ và tên người nhận *</label>
+          <input type="text" id="cusName" required placeholder="VD: Nguyễn Minh Anh" />
+        </div>
+        <div class="form-group">
+          <label for="cusPhone">Số điện thoại *</label>
+          <input type="tel" id="cusPhone" required placeholder="VD: 0901234567" />
+        </div>
+        <div class="form-group">
+          <label for="cusAddress">Địa chỉ nhận hàng *</label>
+          <textarea id="cusAddress" rows="2" required placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="payMethod">Phương thức thanh toán</label>
+          <select id="payMethod">
+            <option value="COD">Thanh toán khi nhận hàng (COD)</option>
+            <option value="BANK">Chuyển khoản ngân hàng</option>
+          </select>
+        </div>
+        <div class="total-row">
+          <span>Tổng thanh toán:</span>
+          <span id="checkoutTotal">0₫</span>
+        </div>
+        <button type="submit" class="checkout-btn">Xác nhận đặt hàng</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal đơn hàng đã đặt -->
+  <div class="modal-backdrop" id="ordersModal" onclick="closeModalBackdrop(event, 'ordersModal')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span>Đơn hàng của bạn</span>
+        <button class="close-btn" onclick="closeModal('ordersModal')" title="Đóng">&times;</button>
+      </div>
+      <div class="modal-body" id="ordersBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const CATEGORIES = [
+      { id: "all", name: "Tất cả sản phẩm" },
+      { id: "ao-kieu", name: "Áo Kiểu" },
+      { id: "ao-so-mi", name: "Áo Sơ Mi" },
+      { id: "quan", name: "Quần" },
+      { id: "vay", name: "Váy & Đầm" },
+      { id: "ao-khoac", name: "Áo Khoác" }
+    ];
+
+    /* 20 sản phẩm — toàn bộ `img` để trống ("") để bạn tự chèn đường dẫn hình ảnh */
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: "Áo Cổ Yếm Phối Nơ",
+        category: "ao-kieu",
+        categoryName: "Áo Kiểu",
+        price: 129000,
+        oldPrice: 179000,
+        sold: 540,
+        rating: 4.9,
+        sizes: ["S", "M", "L", "XL"],
+        desc: "Thiết kế cổ yếm thanh thoát phối nơ tinh tế, tôn bờ vai mềm mại, dễ phối cùng chân váy hoặc quần suông.",
+        img: ""
+      },
+      {
+        id: 2,
+        name: "Áo Ren Tiểu Thư",
+        category: "ao-kieu",
+        categoryName: "Áo Kiểu",
+        price: 115000,
+        oldPrice: 160000,
+        sold: 390,
+        rating: 4.8,
+        sizes: ["S", "M", "L"],
+        desc: "Họa tiết ren nhẹ nhàng nữ tính, có lớp lót mềm mại kín đáo, phù hợp đi dạo phố hoặc hẹn hò.",
+        img: ""
+      },
+      {
+        id: 3,
+        name: "Áo Babydoll",
+        category: "ao-kieu",
+        categoryName: "Áo Kiểu",
+        price: 159000,
+        oldPrice: 220000,
+        sold: 465,
+        rating: 4.9,
+        sizes: ["M", "L", "XL"],
+        desc: "Dáng xòe nhẹ che khuyết điểm tốt, chất vải thoáng mát tạo vẻ ngoài trẻ trung, dịu dàng.",
+        img: ""
+      },
+      {
+        id: 4,
+        name: "Áo Trễ Vai Nhún Bèo Tay Phồng",
+        category: "ao-kieu",
+        categoryName: "Áo Kiểu",
+        price: 145000,
+        oldPrice: 205000,
+        sold: 415,
+        rating: 4.9,
+        sizes: ["S", "M", "L"],
+        desc: "Viền nhún bèo mềm mại kết hợp tay phồng nhẹ, tôn xương quai xanh và bờ vai thanh mảnh.",
+        img: ""
+      },
+      {
+        id: 5,
+        name: "Áo Sơ Mi Nữ Công Sở Phối Nơ Tay Dài",
+        category: "ao-so-mi",
+        categoryName: "Áo Sơ Mi",
+        price: 199000,
+        oldPrice: 275000,
+        sold: 310,
+        rating: 4.8,
+        sizes: ["S", "M", "L", "XL"],
+        desc: "Chất vải mềm rủ ít nhăn, điểm nhấn dây nơ cổ thanh lịch, chỉn chu cho môi trường công sở.",
+        img: ""
+      },
+      {
+        id: 6,
+        name: "Áo Sơ Mi Linen Tay Ngắn",
+        category: "ao-so-mi",
+        categoryName: "Áo Sơ Mi",
+        price: 185000,
+        oldPrice: 245000,
+        sold: 280,
+        rating: 4.7,
+        sizes: ["S", "M", "L"],
+        desc: "Chất linen thoáng khí tự nhiên, phom rộng nhẹ phóng khoáng, lý tưởng cho ngày nắng.",
+        img: ""
+      },
+      {
+        id: 7,
+        name: "Áo Sơ Mi Voan Lụa Tay Dài",
+        category: "ao-so-mi",
+        categoryName: "Áo Sơ Mi",
+        price: 209000,
+        oldPrice: 290000,
+        sold: 440,
+        rating: 4.9,
+        sizes: ["S", "M", "L", "XL"],
+        desc: "Chất voan lụa mịn mát, độ bóng nhẹ sang trọng, rủ tự nhiên và ít nhăn khi mặc cả ngày.",
+        img: ""
+      },
+      {
+        id: 8,
+        name: "Áo Sơ Mi Croptop Phối Túi Ngực",
+        category: "ao-so-mi",
+        categoryName: "Áo Sơ Mi",
+        price: 179000,
+        oldPrice: 240000,
+        sold: 325,
+        rating: 4.7,
+        sizes: ["S", "M", "L"],
+        desc: "Độ dài croptop cân đối dễ phối quần cạp cao, túi ngực vuông vắn tạo điểm nhấn gọn gàng.",
+        img: ""
+      },
+      {
+        id: 9,
+        name: "Quần Ống Rộng",
+        category: "quan",
+        categoryName: "Quần",
+        price: 239000,
+        oldPrice: 320000,
+        sold: 610,
+        rating: 4.9,
+        sizes: ["S", "M", "L", "XL"],
+        desc: "Dáng suông ống rộng tôn chiều cao, cạp cao gọn eo, dễ kết hợp với mọi kiểu áo.",
+        img: ""
+      },
+      {
+        id: 10,
+        name: "Quần Jean Ống Rộng Cơ Bản",
+        category: "quan",
+        categoryName: "Quần",
+        price: 259000,
+        oldPrice: 360000,
+        sold: 520,
+        rating: 4.8,
+        sizes: ["S", "M", "L", "XL"],
+        desc: "Denim mềm mại có độ rủ nhẹ, không cứng thô, bền màu khi giặt.",
+        img: ""
+      },
+      {
+        id: 11,
+        name: "Quần Short Kaki Túi Chéo",
+        category: "quan",
+        categoryName: "Quần",
+        price: 139000,
+        oldPrice: 195000,
+        sold: 430,
+        rating: 4.7,
+        sizes: ["M", "L", "XL"],
+        desc: "Kaki đứng dáng, túi chéo tiện dụng, năng động cho các buổi đi chơi cuối tuần.",
+        img: ""
+      },
+      {
+        id: 12,
+        name: "Quần Culottes Lụa Ống Rộng",
+        category: "quan",
+        categoryName: "Quần",
+        price: 219000,
+        oldPrice: 299000,
+        sold: 475,
+        rating: 4.8,
+        sizes: ["S", "M", "L", "XL"],
+        desc: "Chất lụa mềm rủ nhẹ theo từng bước đi, lưng thun sau thoải mái, mát mẻ suốt cả ngày.",
+        img: ""
+      },
+      {
+        id: 13,
+        name: "Quần Baggy Vải Tuyết Mưa",
+        category: "quan",
+        categoryName: "Quần",
+        price: 215000,
+        oldPrice: 285000,
+        sold: 530,
+        rating: 4.9,
+        sizes: ["S", "M", "L", "XL"],
+        desc: "Vải tuyết mưa đứng phom nhẹ, ít nhăn, dáng baggy gọn gàng phù hợp đi học và đi làm.",
+        img: ""
+      },
+      {
+        id: 14,
+        name: "Đầm Midi Dáng Suông Tối Giản",
+        category: "vay",
+        categoryName: "Váy & Đầm",
+        price: 229000,
+        oldPrice: 310000,
+        sold: 345,
+        rating: 4.9,
+        sizes: ["S", "M", "L"],
+        desc: "Thiết kế suông nhẹ nữ tính, độ dài midi thanh lịch, mặc đi làm hay hẹn hò đều hợp.",
+        img: ""
+      },
+      {
+        id: 15,
+        name: "Chân Váy Chữ A Dài Qua Gối",
+        category: "vay",
+        categoryName: "Váy & Đầm",
+        price: 169000,
+        oldPrice: 230000,
+        sold: 295,
+        rating: 4.8,
+        sizes: ["S", "M", "L"],
+        desc: "Phom chữ A che khuyết điểm tốt, chất vải giữ nếp nhẹ nhàng suốt cả ngày.",
+        img: ""
+      },
+      {
+        id: 16,
+        name: "Đầm Maxi Hai Dây Dáng Rủ",
+        category: "vay",
+        categoryName: "Váy & Đầm",
+        price: 265000,
+        oldPrice: 365000,
+        sold: 395,
+        rating: 4.9,
+        sizes: ["S", "M", "L"],
+        desc: "Dáng maxi thướt tha bay bổng, dây áo mảnh điều chỉnh được, lý tưởng cho du lịch và tiệc nhẹ.",
+        img: ""
+      },
+      {
+        id: 17,
+        name: "Chân Váy Midi Xếp Ly Nhỏ",
+        category: "vay",
+        categoryName: "Váy & Đầm",
+        price: 189000,
+        oldPrice: 255000,
+        sold: 410,
+        rating: 4.8,
+        sizes: ["S", "M", "L", "XL"],
+        desc: "Đường xếp ly đều đặn tạo độ xòe dịu dàng, cạp êm dễ chịu, dễ phối với áo sơ mi hoặc áo kiểu.",
+        img: ""
+      },
+      {
+        id: 18,
+        name: "Áo Khoác Bomber Nhẹ 2 Lớp",
+        category: "ao-khoac",
+        categoryName: "Áo Khoác",
+        price: 279000,
+        oldPrice: 390000,
+        sold: 380,
+        rating: 4.8,
+        sizes: ["M", "L", "XL"],
+        desc: "Áo khoác 2 lớp nhẹ nhàng, bo tay và bo gấu gọn gàng, che nắng và giữ ấm nhẹ.",
+        img: ""
+      },
+      {
+        id: 19,
+        name: "Áo Hoodie Nỉ Chân Cua",
+        category: "ao-khoac",
+        categoryName: "Áo Khoác",
+        price: 245000,
+        oldPrice: 330000,
+        sold: 490,
+        rating: 4.9,
+        sizes: ["M", "L", "XL"],
+        desc: "Nỉ chân cua thoáng nhẹ, mũ 2 lớp đứng dáng, trẻ trung và thoải mái khi vận động.",
+        img: ""
+      },
+      {
+        id: 20,
+        name: "Áo Cardigan Len Mỏng Tay Dài",
+        category: "ao-khoac",
+        categoryName: "Áo Khoác",
+        price: 195000,
+        oldPrice: 265000,
+        sold: 480,
+        rating: 4.8,
+        sizes: ["S", "M", "L"],
+        desc: "Len dệt kim mỏng nhẹ thoáng khí, cúc cài tinh tế, dễ khoác nhẹ trong phòng lạnh hoặc trời se mát.",
+        img: ""
+      }
+    ];
+
+    const INITIAL_REVIEWS = {
+      1: [
+        { author: "Thu Hà", rating: 5, date: "15/11/2026", comment: "Cổ yếm phối nơ xinh lắm, mặc tôn vai mà không bị lộ, đi tiệc nhẹ rất hợp." },
+        { author: "Ngọc Linh", rating: 5, date: "02/11/2026", comment: "Vải mềm mát, đường may gọn gàng, đúng size mình mặc." }
+      ],
+      2: [
+        { author: "Khánh Vy", rating: 5, date: "20/11/2026", comment: "Ren tiểu thư nhẹ nhàng, có lớp lót nên mặc tự tin cả ngày." },
+        { author: "Bảo Trâm", rating: 4, date: "08/11/2026", comment: "Dáng xinh, phối với chân váy chữ A nhìn cực nữ tính." }
+      ],
+      3: [
+        { author: "Mỹ Duyên", rating: 5, date: "24/11/2026", comment: "Áo babydoll che bụng tốt, vải thoáng nên mặc đi dạo phố rất thích." }
+      ],
+      4: [
+        { author: "Diễm Quỳnh", rating: 5, date: "26/11/2026", comment: "Trễ vai nhún bèo tay phồng lên dáng cực xinh, chụp ảnh đẹp." }
+      ],
+      5: [
+        { author: "Hồng Nhung", rating: 5, date: "27/11/2026", comment: "Sơ mi công sở phối nơ thanh lịch, ít nhăn, đi làm được khen nhiều." }
+      ],
+      6: [
+        { author: "Thanh Thảo", rating: 5, date: "12/11/2026", comment: "Linen tay ngắn mát nhẹ, phom suông dễ chịu cho mùa nóng." },
+        { author: "Lan Phương", rating: 4, date: "01/11/2026", comment: "Chất vải tự nhiên, mặc đi cà phê cuối tuần rất hợp." }
+      ],
+      7: [
+        { author: "Ánh Tuyết", rating: 5, date: "30/11/2026", comment: "Voan lụa mềm mịn mát tay, ánh nhẹ tinh tế, mặc đi họp rất chuẩn." }
+      ],
+      8: [
+        { author: "Tường Vy", rating: 4, date: "16/11/2026", comment: "Croptop phối túi ngực trẻ trung, mix quần cạp cao là đẹp nhất." }
+      ],
+      9: [
+        { author: "Phương Anh", rating: 5, date: "29/11/2026", comment: "Quần ống rộng rủ đẹp, kéo chân lắm luôn, cạp cao mặc gọn người." }
+      ],
+      10: [
+        { author: "Kim Ngân", rating: 5, date: "19/11/2026", comment: "Jean ống rộng mềm chứ không cứng đơ, mặc thoải mái cả ngày." }
+      ],
+      11: [
+        { author: "Yến Nhi", rating: 5, date: "10/11/2026", comment: "Short kaki đứng dáng, túi chéo sâu tiện lợi, năng động." }
+      ],
+      12: [
+        { author: "Kiều Oanh", rating: 5, date: "21/11/2026", comment: "Culottes lụa đi lại bay nhẹ, lưng thun sau không bị cấn bụng." }
+      ],
+      13: [
+        { author: "Hải Yến", rating: 5, date: "23/11/2026", comment: "Baggy tuyết mưa đứng phom, ít nhăn, mặc đi học đi làm đều gọn." }
+      ],
+      14: [
+        { author: "Thùy Trang", rating: 5, date: "25/11/2026", comment: "Đầm midi dáng suông tối giản mà sang, mặc đi làm hay hẹn hò đều ổn." }
+      ],
+      15: [
+        { author: "Cẩm Tú", rating: 5, date: "14/11/2026", comment: "Chân váy chữ A dài qua gối kín đáo, dễ phối nhiều kiểu áo." }
+      ],
+      16: [
+        { author: "Nhã Đan", rating: 5, date: "17/11/2026", comment: "Maxi hai dây rủ đẹp, đi biển hoặc đi dạo chiều đều hợp." }
+      ],
+      17: [
+        { author: "Bích Ngọc", rating: 5, date: "01/12/2026", comment: "Chân váy xếp ly nhỏ đều đẹp, cạp êm, phối sơ mi hay cardigan đều xinh." }
+      ],
+      18: [
+        { author: "Minh Khuê", rating: 5, date: "22/11/2026", comment: "Bomber 2 lớp nhẹ nhàng, bo tay gọn, khoác chống nắng hay giữ ấm đều tốt." }
+      ],
+      19: [
+        { author: "Hà My", rating: 5, date: "28/11/2026", comment: "Hoodie nỉ chân cua dày dặn vừa phải, mũ đứng dáng đẹp." }
+      ],
+      20: [
+        { author: "Xuân Mai", rating: 5, date: "02/12/2026", comment: "Cardigan mỏng nhẹ thoáng khí, khoác phòng lạnh rất hợp." }
+      ]
+    };
+
+    const STORAGE_KEYS = {
+      cart: "three_muse_cart_v2",
+      favs: "three_muse_favs_v2",
+      orders: "three_muse_orders_v2",
+      reviews: "three_muse_reviews_v1"
+    };
+
+    let currentCat = "all";
+    let currentSort = "default";
+    let onlyFavs = false;
+    let cart = JSON.parse(localStorage.getItem(STORAGE_KEYS.cart) || "[]");
+    let favs = JSON.parse(localStorage.getItem(STORAGE_KEYS.favs) || "[]");
+    let orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.orders) || "[]");
+    let reviewsByProduct = JSON.parse(localStorage.getItem(STORAGE_KEYS.reviews) || "null");
+
+    if (!reviewsByProduct) {
+      reviewsByProduct = INITIAL_REVIEWS;
+      localStorage.setItem(STORAGE_KEYS.reviews, JSON.stringify(reviewsByProduct));
+    }
+
+    const formatMoney = (n) => new Intl.NumberFormat("vi-VN").format(n) + "₫";
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(cart));
+      localStorage.setItem(STORAGE_KEYS.favs, JSON.stringify(favs));
+      localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(orders));
+      localStorage.setItem(STORAGE_KEYS.reviews, JSON.stringify(reviewsByProduct));
+    }
+
+    function normalizeText(str) {
+      return str
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .trim();
+    }
+
+    function getProductReviews(productId) {
+      return reviewsByProduct[productId] || [];
+    }
+
+    function renderStars(count) {
+      const n = Math.max(1, Math.min(5, Number(count) || 5));
+      return "★".repeat(n) + "☆".repeat(5 - n);
+    }
+
+    function renderImageSlot(imgUrl, altText) {
+      if (imgUrl && imgUrl.trim() !== "") {
+        return `<img src="${imgUrl}" alt="${altText}" />`;
+      }
+      return `
+        <div class="img-placeholder">
+          Khung ảnh trống<br />
+          <span>Tự chèn ảnh tại đây</span>
+        </div>
+      `;
+    }
+
+    function renderCategories() {
+      const box = document.getElementById("categoryList");
+      box.innerHTML = CATEGORIES.map(
+        (c) => `
+          <button
+            class="cat-btn ${currentCat === c.id ? "active" : ""}"
+            onclick="selectCat('${c.id}')"
+          >
+            ${c.name}
+          </button>
+        `
+      ).join("");
+    }
+
+    function selectCat(id) {
+      currentCat = id;
+      renderCategories();
+      renderProducts();
+    }
+
+    function setSort(sortKey) {
+      currentSort = sortKey;
+      document.querySelectorAll("#sortPills .sort-pill").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.sort === sortKey);
+      });
+      renderProducts();
+    }
+
+    function toggleWishlistFilter() {
+      onlyFavs = !onlyFavs;
+      document.getElementById("wishlistFilterBtn").classList.toggle("active", onlyFavs);
+      renderProducts();
+    }
+
+    function toggleFav(productId, event) {
+      if (event) event.stopPropagation();
+      const idx = favs.indexOf(productId);
+      if (idx === -1) {
+        favs.push(productId);
+        showToast("Đã thêm vào danh sách yêu thích");
+      } else {
+        favs.splice(idx, 1);
+        showToast("Đã bỏ khỏi danh sách yêu thích");
+      }
+      saveState();
+      updateFavBadge();
+      renderProducts();
+    }
+
+    function updateFavBadge() {
+      document.getElementById("favCount").textContent = favs.length;
+      document.getElementById("orderCount").textContent = orders.length;
+    }
+
+    function handleSearchInput() {
+      const input = document.getElementById("searchInput");
+      const rawVal = input.value;
+      const query = normalizeText(rawVal);
+
+      document.getElementById("clearSearchBtn").classList.toggle("visible", rawVal.length > 0);
+      renderProducts();
+
+      const dropdown = document.getElementById("searchDropdown");
+      if (!query) {
+        dropdown.classList.remove("open");
+        dropdown.innerHTML = "";
+        return;
+      }
+
+      const matches = PRODUCTS.filter(
+        (p) =>
+          normalizeText(p.name).includes(query) ||
+          normalizeText(p.categoryName).includes(query)
+      );
+
+      if (!matches.length) {
+        dropdown.innerHTML = `<div class="suggest-item" style="color:var(--muted);cursor:default;">Không tìm thấy sản phẩm khớp với "${rawVal}"</div>`;
+      } else {
+        dropdown.innerHTML = matches
+          .map(
+            (p) => `
+              <div class="suggest-item" onclick="pickSuggestion('${p.name.replace(/'/g, "\\'")}')">
+                <div>
+                  <strong>${p.name}</strong>
+                  <div style="font-size:11.5px;color:var(--muted);">${p.categoryName}</div>
+                </div>
+                <span class="suggest-price">${formatMoney(p.price)}</span>
+              </div>
+            `
+          )
+          .join("");
+      }
+
+      dropdown.classList.add("open");
+    }
+
+    function pickSuggestion(productName) {
+      document.getElementById("searchInput").value = productName;
+      document.getElementById("clearSearchBtn").classList.add("visible");
+      document.getElementById("searchDropdown").classList.remove("open");
+      renderProducts();
+      document.getElementById("san-pham").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function applySearch() {
+      document.getElementById("searchDropdown").classList.remove("open");
+      renderProducts();
+      document.getElementById("san-pham").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function clearSearch() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("clearSearchBtn").classList.remove("visible");
+      document.getElementById("searchDropdown").classList.remove("open");
+      renderProducts();
+    }
+
+    function resetAll(e) {
+      if (e) e.preventDefault();
+      currentCat = "all";
+      onlyFavs = false;
+      document.getElementById("wishlistFilterBtn").classList.remove("active");
+      document.getElementById("searchInput").value = "";
+      document.getElementById("clearSearchBtn").classList.remove("visible");
+      document.getElementById("searchDropdown").classList.remove("open");
+      document.getElementById("priceFilter").value = "all";
+      setSort("default");
+      renderCategories();
+      renderProducts();
+    }
+
+    document.addEventListener("click", (e) => {
+      const wrapper = document.getElementById("searchWrapper");
+      if (wrapper && !wrapper.contains(e.target)) {
+        document.getElementById("searchDropdown").classList.remove("open");
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        toggleCart(false);
+        closeModal("detailModal");
+        closeModal("checkoutModal");
+        closeModal("ordersModal");
+      }
+    });
+
+    function renderProducts() {
+      const query = normalizeText(document.getElementById("searchInput").value);
+      const priceRange = document.getElementById("priceFilter").value;
+
+      let list = PRODUCTS.filter((p) => {
+        const matchCat = currentCat === "all" || p.category === currentCat;
+        const matchFav = !onlyFavs || favs.includes(p.id);
+        const matchQuery =
+          !query ||
+          normalizeText(p.name).includes(query) ||
+          normalizeText(p.categoryName).includes(query);
+
+        let matchPrice = true;
+        if (priceRange === "under-160") matchPrice = p.price < 160000;
+        if (priceRange === "160-230") matchPrice = p.price >= 160000 && p.price <= 230000;
+        if (priceRange === "above-230") matchPrice = p.price > 230000;
+
+        return matchCat && matchFav && matchQuery && matchPrice;
+      });
+
+      const sortLabels = {
+        default: "Nổi bật",
+        sold: "Bán chạy nhất",
+        "price-asc": "Giá thấp nhất",
+        "price-desc": "Giá cao nhất"
+      };
+
+      if (currentSort === "sold") list.sort((a, b) => b.sold - a.sold);
+      if (currentSort === "price-asc") list.sort((a, b) => a.price - b.price);
+      if (currentSort === "price-desc") list.sort((a, b) => b.price - a.price);
+
+      const extras = [];
+      if (onlyFavs) extras.push("Yêu thích");
+      if (currentSort !== "default") extras.push(sortLabels[currentSort]);
+
+      document.getElementById("resultCount").textContent =
+        `Hiển thị ${list.length} sản phẩm${extras.length ? ` • ${extras.join(" • ")}` : ""}`;
+
+      const grid = document.getElementById("productGrid");
+      if (!list.length) {
+        grid.innerHTML = `
+          <div style="grid-column:1/-1;border:1px solid var(--border);border-radius:10px;padding:36px;text-align:center;color:var(--muted);">
+            Không tìm thấy sản phẩm phù hợp. Bạn có thể bấm logo THREE MUSE để đặt lại bộ lọc.
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list
+        .map((p) => {
+          const salePercent = Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100);
+          const isFav = favs.includes(p.id);
+          const pReviews = getProductReviews(p.id);
+          const latestReview = pReviews[0];
+
+          return `
+            <article class="product-card">
+              <div class="img-slot" onclick="openDetailModal(${p.id})">
+                ${renderImageSlot(p.img, p.name)}
+                <span class="sale-badge">-${salePercent}%</span>
+                <button
+                  type="button"
+                  class="fav-btn ${isFav ? "active" : ""}"
+                  onclick="toggleFav(${p.id}, event)"
+                  title="Yêu thích"
+                >${isFav ? "♥" : "♡"}</button>
+              </div>
+              <div class="product-body">
+                <div>
+                  <div class="product-cat">${p.categoryName}</div>
+                  <h3 class="product-title" onclick="openDetailModal(${p.id})">${p.name}</h3>
+                  <div class="size-inline">Size: ${p.sizes.join(", ")}</div>
+                  ${
+                    latestReview
+                      ? `<div class="card-review-snippet" onclick="openDetailModal(${p.id})" style="cursor:pointer;">“${latestReview.comment}” — <strong>${latestReview.author}</strong></div>`
+                      : ""
+                  }
+                </div>
+                <div>
+                  <div class="price-row">
+                    <span class="price-now">${formatMoney(p.price)}</span>
+                    <span class="price-old">${formatMoney(p.oldPrice)}</span>
+                  </div>
+                  <div class="meta-row">
+                    <span><span class="star">★</span> ${p.rating} (${pReviews.length})</span>
+                    <span>Đã bán ${p.sold}</span>
+                  </div>
+                  <div class="card-actions">
+                    <button type="button" class="btn-outline" onclick="openDetailModal(${p.id})">Xem</button>
+                    <button type="button" class="btn-solid" onclick="addToCart(${p.id}, '${p.sizes[0]}', 1)">+ Giỏ hàng</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    let selectedDetailSize = "";
+
+    function renderDetailReviewsSection(productId) {
+      const list = getProductReviews(productId);
+      const itemsHtml = list.length
+        ? list
+            .map(
+              (r) => `
+                <div class="review-item">
+                  <div class="review-top">
+                    <span class="review-author">${r.author} <span class="star">${renderStars(r.rating)}</span></span>
+                    <span class="review-date">${r.date}</span>
+                  </div>
+                  <p class="review-comment">${r.comment}</p>
+                </div>
+              `
+            )
+            .join("")
+        : `<p style="font-size:13px;color:var(--muted);">Chưa có đánh giá nào. Hãy là người đầu tiên chia sẻ cảm nhận!</p>`;
+
+      return `
+        <div class="detail-reviews">
+          <div class="detail-reviews-head">
+            <span>Đánh giá từ khách hàng (${list.length})</span>
+          </div>
+          <div id="detailReviewsList">${itemsHtml}</div>
+
+          <form class="review-form" onsubmit="submitProductReview(event, ${productId})">
+            <div class="review-form-title">Viết đánh giá của bạn</div>
+            <div class="review-form-row">
+              <div class="form-group">
+                <label for="revAuthor">Tên của bạn *</label>
+                <input type="text" id="revAuthor" required placeholder="VD: Minh Thư" />
+              </div>
+              <div class="form-group">
+                <label for="revRating">Số sao</label>
+                <select id="revRating">
+                  <option value="5">5 sao (★★★★★)</option>
+                  <option value="4">4 sao (★★★★☆)</option>
+                  <option value="3">3 sao (★★★☆☆)</option>
+                  <option value="2">2 sao (★★☆☆☆)</option>
+                  <option value="1">1 sao (★☆☆☆☆)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:10px;">
+              <label for="revComment">Nhận xét sản phẩm *</label>
+              <textarea id="revComment" rows="2" required placeholder="Chia sẻ về chất vải, phom dáng hoặc cách phối đồ..."></textarea>
+            </div>
+            <button type="submit" class="btn-solid" style="width:100%;">Gửi đánh giá</button>
+          </form>
+        </div>
+      `;
+    }
+
+    function submitProductReview(e, productId) {
+      e.preventDefault();
+      const author = document.getElementById("revAuthor").value.trim();
+      const rating = Number(document.getElementById("revRating").value) || 5;
+      const comment = document.getElementById("revComment").value.trim();
+      if (!author || !comment) return;
+
+      if (!reviewsByProduct[productId]) {
+        reviewsByProduct[productId] = [];
+      }
+
+      reviewsByProduct[productId].unshift({
+        author,
+        rating,
+        date: new Date().toLocaleDateString("vi-VN"),
+        comment
+      });
+
+      const p = PRODUCTS.find((item) => item.id === productId);
+      if (p) {
+        const allRatings = reviewsByProduct[productId].map((r) => r.rating);
+        const avg = allRatings.reduce((a, b) => a + b, 0) / allRatings.length;
+        p.rating = Number(avg.toFixed(1));
+      }
+
+      saveState();
+      openDetailModal(productId);
+      renderProducts();
+      showToast("Cảm ơn bạn đã gửi đánh giá cho THREE MUSE!");
+    }
+
+    function openDetailModal(productId) {
+      const p = PRODUCTS.find((item) => item.id === productId);
+      if (!p) return;
+      selectedDetailSize = p.sizes[0];
+
+      document.getElementById("detailTitle").textContent = p.categoryName;
+      document.getElementById("detailBody").innerHTML = `
+        <div class="detail-layout">
+          <div class="detail-img">${renderImageSlot(p.img, p.name)}</div>
+          <div>
+            <h3 style="font-size:18px;font-weight:700;color:var(--navy);">${p.name}</h3>
+            <div style="font-size:12.5px;color:var(--muted);margin-top:4px;">
+              <span class="star">★</span> ${p.rating} • Đã bán ${p.sold}
+            </div>
+            <div class="price-row" style="margin-top:8px;">
+              <span class="price-now" style="font-size:18px;">${formatMoney(p.price)}</span>
+              <span class="price-old">${formatMoney(p.oldPrice)}</span>
+            </div>
+            <p style="font-size:13px;color:var(--text);margin-top:10px;">${p.desc}</p>
+            <div style="margin-top:14px;">
+              <strong style="font-size:12.5px;">Chọn size:</strong>
+              <div class="size-group" id="detailSizeGroup">
+                ${p.sizes
+                  .map(
+                    (s, i) => `
+                      <button
+                        type="button"
+                        class="size-chip ${i === 0 ? "active" : ""}"
+                        onclick="pickDetailSize('${s}', this)"
+                      >${s}</button>
+                    `
+                  )
+                  .join("")}
+              </div>
+            </div>
+            <button
+              type="button"
+              class="checkout-btn"
+              style="margin-top:18px;"
+              onclick="addToCart(${p.id}, selectedDetailSize, 1); closeModal('detailModal');"
+            >Thêm vào giỏ hàng</button>
+          </div>
+        </div>
+        ${renderDetailReviewsSection(p.id)}
+      `;
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function pickDetailSize(size, btn) {
+      selectedDetailSize = size;
+      document.querySelectorAll("#detailSizeGroup .size-chip").forEach((el) => el.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function closeModalBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function addToCart(productId, size, qty) {
+      const p = PRODUCTS.find((item) => item.id === productId);
+      if (!p) return;
+
+      const existing = cart.find((i) => i.id === productId && i.size === size);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({ ...p, size, qty });
+      }
+      saveState();
+      updateCart();
+      showToast(`Đã thêm "${p.name}" (Size ${size}) vào giỏ hàng`);
+    }
+
+    function changeCartQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      saveState();
+      updateCart();
+    }
+
+    function removeCartItem(index) {
+      cart.splice(index, 1);
+      saveState();
+      updateCart();
+    }
+
+    function getCartTotals() {
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const shipping = subtotal === 0 || subtotal >= 299000 ? 0 : 25000;
+      const total = subtotal + shipping;
+      return { count, subtotal, shipping, total };
+    }
+
+    function updateCart() {
+      const { count, subtotal, shipping, total } = getCartTotals();
+
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("cartSubtotal").textContent = formatMoney(subtotal);
+      document.getElementById("cartShipping").textContent =
+        subtotal === 0 ? "0₫" : shipping === 0 ? "Miễn phí" : formatMoney(shipping);
+      document.getElementById("cartTotal").textContent = formatMoney(total);
+      document.getElementById("checkoutTotal").textContent = formatMoney(total);
+
+      const box = document.getElementById("cartItems");
+      if (!cart.length) {
+        box.innerHTML = `<p style="text-align:center;color:var(--muted);margin-top:40px;">Giỏ hàng THREE MUSE đang trống.</p>`;
+        return;
+      }
+
+      box.innerHTML = cart
+        .map(
+          (item, idx) => `
+            <div class="cart-item">
+              <div class="cart-thumb">
+                ${item.img ? `<img src="${item.img}" alt="${item.name}" />` : "Trống"}
+              </div>
+              <div style="flex:1;">
+                <div style="font-size:13px;font-weight:700;">${item.name}</div>
+                <div style="font-size:12px;color:var(--muted);">Size: ${item.size} • ${formatMoney(item.price)}</div>
+                <div class="qty-ctrl">
+                  <button type="button" onclick="changeCartQty(${idx}, -1)">-</button>
+                  <span>${item.qty}</span>
+                  <button type="button" onclick="changeCartQty(${idx}, 1)">+</button>
+                  <button type="button" onclick="removeCartItem(${idx})" style="margin-left:auto;background:none;border:none;color:var(--muted);cursor:pointer;font-size:12px;width:auto;">Xóa</button>
+                </div>
+              </div>
+            </div>
+          `
+        )
+        .join("");
+    }
+
+    function toggleCart(open) {
+      document.getElementById("cartDrawer").classList.toggle("open", open);
+    }
+
+    function closeCartBackdrop(e) {
+      if (e.target.id === "cartDrawer") toggleCart(false);
+    }
+
+    function openCheckoutModal() {
+      if (!cart.length) {
+        showToast("Giỏ hàng đang trống!");
+        return;
+      }
+      toggleCart(false);
+      updateCart();
+      document.getElementById("checkoutModal").classList.add("open");
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      if (!cart.length) return;
+
+      const { total } = getCartTotals();
+      const newOrder = {
+        code: "TM" + Date.now().toString().slice(-6),
+        createdAt: new Date().toLocaleString("vi-VN"),
+        customer: document.getElementById("cusName").value.trim(),
+        phone: document.getElementById("cusPhone").value.trim(),
+        address: document.getElementById("cusAddress").value.trim(),
+        payment: document.getElementById("payMethod").value === "COD" ? "COD" : "Chuyển khoản",
+        items: cart.map((i) => `${i.name} (${i.size} x${i.qty})`),
+        total,
+        status: "Đã tiếp nhận"
+      };
+
+      orders.unshift(newOrder);
+      cart = [];
+      saveState();
+      updateCart();
+      updateFavBadge();
+      closeModal("checkoutModal");
+      e.target.reset();
+      showToast(`Đặt hàng thành công! Mã đơn: ${newOrder.code}`);
+      openOrdersModal();
+    }
+
+    function openOrdersModal() {
+      const box = document.getElementById("ordersBody");
+      if (!orders.length) {
+        box.innerHTML = `<p style="text-align:center;color:var(--muted);padding:24px 0;">Bạn chưa có đơn hàng nào tại THREE MUSE.</p>`;
+      } else {
+        box.innerHTML = orders
+          .map(
+            (o) => `
+              <div class="order-card">
+                <div class="order-head">
+                  <span>#${o.code} • ${o.createdAt}</span>
+                  <span class="order-status">${o.status}</span>
+                </div>
+                <div style="font-size:12.5px;color:var(--muted);margin-bottom:6px;">
+                  ${o.customer} — ${o.phone} (${o.payment})<br />
+                  ${o.address}
+                </div>
+                <div style="font-size:12.5px;margin-bottom:6px;">${o.items.join(", ")}</div>
+                <div style="font-weight:700;color:var(--navy);">Tổng: ${formatMoney(o.total)}</div>
+              </div>
+            `
+          )
+          .join("");
+      }
+      document.getElementById("ordersModal").classList.add("open");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    renderCategories();
+    renderProducts();
+    updateCart();
+    updateFavBadge();
+  </script>
+</body>
+</html>
